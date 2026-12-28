@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Core student, parent, teacher, or admin academic profile stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "parent", "teacher", "admin"] },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "schoolName": { "type": "string", "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 60 },
+        "learningStyle": { "type": "string", "enum": ["Visual", "Auditory", "Reading/Writing", "Hands-on Practice"] },
+        "strengths": { "type": "array", "description": "Up to 10 strong subject IDs" },
+        "weakSubjects": { "type": "array", "description": "Up to 10 difficult subject IDs" },
+        "dailyStudyMinutes": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastStudyDate": { "type": "string", "maxLength": 30 },
+        "totalStudyMinutes": { "type": "number" },
+        "xpPoints": { "type": "number" },
+        "lowDataMode": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["Free", "Premium", "Family", "School"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "parentEmail": { "type": "string", "maxLength": 120 },
+        "diagnosticSummary": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "firstName", "classLevel", "dailyStudyMinutes", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for a user (email, parental controls, linked student IDs).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "screenTimeLimitMinutes": { "type": "number" },
+        "remindersEnabled": { "type": "boolean" },
+        "linkedStudentCodes": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "StudyRecord": {
+      "title": "StudyRecord",
+      "description": "Completed quiz, mock exam, or study session result owned by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordType": { "type": "string", "enum": ["quiz", "mock_exam", "study_session", "diagnostic", "game"] },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "topicTitle": { "type": "string", "maxLength": 160 },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 10 },
+        "durationMinutes": { "type": "number" },
+        "weakTopics": { "type": "array" },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "recordType", "subjectId", "classLevel", "score", "totalMarks", "percentage", "createdAt"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "Revision note or study material saved by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "topicTitle": { "type": "string", "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["short", "detailed", "lesson"] },
+        "content": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectId", "classLevel", "topicTitle", "content", "createdAt"]
+    },
+    "AssignmentLog": {
+      "title": "AssignmentLog",
+      "description": "Assignment helper interaction history (text summary only, no raw base64 images).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "mode": { "type": "string", "enum": ["learn", "answer"] },
+        "questionText": { "type": "string", "maxLength": 2500 },
+        "solutionSummary": { "type": "string", "maxLength": 8000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectName", "classLevel", "mode", "questionText", "solutionSummary", "createdAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Spaced-repetition flashcard owned by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "topicTitle": { "type": "string", "maxLength": 160 },
+        "front": { "type": "string", "maxLength": 600 },
+        "back": { "type": "string", "maxLength": 1000 },
+        "explanation": { "type": "string", "maxLength": 1200 },
+        "intervalDays": { "type": "number" },
+        "easeFactor": { "type": "number" },
+        "repetitions": { "type": "number" },
+        "nextReviewDate": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectId", "front", "back", "intervalDays", "easeFactor", "repetitions", "nextReviewDate", "updatedAt"]
+    },
+    "StudyGoal": {
+      "title": "StudyGoal",
+      "description": "Personal academic goal set by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "targetPercent": { "type": "number" },
+        "currentPercent": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "targetPercent", "completed", "createdAt"]
+    },
+    "TimetableEntry": {
+      "title": "TimetableEntry",
+      "description": "Personalized study timetable entry for a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "day": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "activity": { "type": "string", "maxLength": 200 },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "day", "startTime", "endTime", "subject", "activity", "completed", "updatedAt"]
+    },
+    "CurriculumTopic": {
+      "title": "CurriculumTopic",
+      "description": "Admin-managed curriculum topic addition for JSS 1–3.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 80 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "term": { "type": "string", "enum": ["First Term", "Second Term", "Third Term"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "lessonContent": { "type": "string", "maxLength": 12000 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subjectId", "classLevel", "term", "title", "summary", "lessonContent", "createdBy", "createdAt"]
+    },
+    "TeacherHomework": {
+      "title": "TeacherHomework",
+      "description": "Homework or quiz assigned by a teacher to a class level.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "className": { "type": "string", "maxLength": 80 },
+        "classLevel": { "type": "string", "enum": ["JSS 1", "JSS 2", "JSS 3"] },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 160 },
+        "instructions": { "type": "string", "maxLength": 3000 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "teacherId", "classLevel", "subjectName", "title", "instructions", "dueDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public/owned academic profile document for each user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII and parental-control settings strictly readable by owner or admin."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/StudyRecord" },
+      "description": "Quiz, mock exam, diagnostic, game, and study session records."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Saved revision notes and offline lesson summaries."
+    },
+    "/users/{userId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentLog" },
+      "description": "History of assignment questions and guided explanations."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "Personal spaced-repetition flashcard deck."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/StudyGoal" },
+      "description": "Academic improvement targets."
+    },
+    "/users/{userId}/timetable/{entryId}": {
+      "schema": { "$ref": "#/entities/TimetableEntry" },
+      "description": "Personalized weekly study timetable entries."
+    },
+    "/curriculumTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/CurriculumTopic" },
+      "description": "Shared admin-curated Nigerian JSS curriculum additions."
+    },
+    "/teacherHomework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/TeacherHomework" },
+      "description": "Class homework posted by teachers for students to view."
+    }
+  }
+}

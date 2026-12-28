@@ -1,0 +1,6 @@
+{
+  "name": "SMARTSTUDY – Your Personal Academic Success Companion",
+  "description": "An intelligent, interactive educational companion for Nigerian JSS 1, JSS 2, and JSS 3 students featuring curriculum-aligned lessons, AI tutoring, OCR assignment help, mock exams, study timetables, revision notes, flashcards, games, and role-based dashboards.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
